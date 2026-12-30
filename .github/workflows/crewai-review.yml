@@ -50,7 +50,12 @@ jobs:
           LANGFUSE_HOST: "https://cloud.langfuse.com" # Important pour la région EU
         run: python review_crew.py
 
-      - name: Post Review Comment
+      - name: Post Inline Code Review
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh pr comment ${{ github.event.pull_request.number }} --body-file review_output.md
+        run: |
+          gh api \
+            --method POST \
+            -H "Accept: application/vnd.github+json" \
+            /repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/reviews \
+            --input review_payload.json
