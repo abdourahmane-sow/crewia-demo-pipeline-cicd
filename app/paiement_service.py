@@ -1,7 +1,7 @@
 import sqlite3
 
 # Piège 1 : Secret exposé en dur dans le code
-STRIPE_SECRET_KEY = "sk_live_51N9xK2eZvKYlo2C9876543210demo"
+PAYMENT_API_SECRET = "prod_secret_token_9876543210_ne_pas_partager"
 
 def verifier_utilisateur(email, mot_de_passe):
     conn = sqlite3.connect("users.db")
@@ -17,5 +17,5 @@ def verifier_utilisateur(email, mot_de_passe):
 
 def traiter_remboursement(montant):
     # Piège 3 : Aucune validation du montant (peut être négatif) ni typage
-    print(f"Remboursement de {montant}€ effectué avec la clé {STRIPE_SECRET_KEY}")
+    print(f"Remboursement de {montant}€ effectué avec la clé {PAYMENT_API_SECRET}")
     return True
