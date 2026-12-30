@@ -11,6 +11,7 @@ permissions:
 jobs:
   crewai-review:
     runs-on: ubuntu-latest
+    environment: prod
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
