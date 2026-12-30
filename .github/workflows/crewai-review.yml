@@ -32,6 +32,16 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh pr diff ${{ github.event.pull_request.number }} > pr.diff
 
+      - name: Persister la memoire CrewAI
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/crewai
+          key: crewai-mem-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            crewai-mem-${{ github.ref_name }}-
+            crewai-mem-
+
+
       - name: Run CrewAI Agents
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
